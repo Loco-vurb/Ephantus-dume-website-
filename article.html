@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Article | Ephantus Dume</title>
+<meta name="description" content="Read articles by Ephantus Dume.">
+<link rel="canonical" href="https://loco-vurb.github.io/Ephantus-dume-website-/article.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Article | Ephantus Dume">
+<meta property="og:description" content="Read articles by Ephantus Dume.">
+<meta property="og:site_name" content="Ephantus Dume">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Article | Ephantus Dume">
+<meta name="twitter:description" content="Read articles by Ephantus Dume.">
 <style>
 :root{--ink:#17231f;--muted:#68756e;--green:#173c30;--gold:#c69b55;--paper:#fbfaf6;--line:#e7e4dc}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.8 Georgia,serif}
@@ -13,8 +22,58 @@ footer{margin-top:50px;padding:20px 0;background:#10251e;color:#dce6df;font:12px
 <main class="wrap"><a class="back" href="index.html#articles">← Back to all articles</a><article id="post"><p>Loading article…</p></article></main>
 <footer><div class="wrap">© 2026 Ephantus Dume</div></footer><script src="articles.js"></script>
 <script>
-const id=new URLSearchParams(location.search).get('id');const post=articles.find(a=>a.id===id);const root=document.getElementById('post');
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-if(!post){root.innerHTML='<h1>Article not found</h1><p>Please return to the article list.</p>'}
-else{document.title=post.title+' | Ephantus Dume';root.innerHTML=`<div class="label">${esc(post.category)}</div><h1>${esc(post.title)}</h1><div class="meta">${esc(post.date)} · Ephantus Dume</div><div class="content">${post.content.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`}
+const id = new URLSearchParams(location.search).get('id');
+const post = articles.find(a => a.id === id);
+const root = document.getElementById('post');
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function setMeta(attribute, key, content) {
+  let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute('content', content);
+}
+if (!post) {
+  root.innerHTML = '<h1>Article not found</h1><p>Please return to the article list.</p>';
+} else {
+  const title = `${post.title} | Ephantus Dume`;
+  const canonical = new URL(`article.html?id=${encodeURIComponent(post.id)}`, location.href).href;
+  document.title = title;
+  document.querySelector('link[rel="canonical"]').href = canonical;
+  setMeta('name', 'description', post.excerpt);
+  setMeta('property', 'og:type', 'article');
+  setMeta('property', 'og:title', title);
+  setMeta('property', 'og:description', post.excerpt);
+  setMeta('property', 'og:url', canonical);
+  setMeta('name', 'twitter:card', 'summary');
+  setMeta('name', 'twitter:title', title);
+  setMeta('name', 'twitter:description', post.excerpt);
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    articleBody: post.content.join('\n\n'),
+    articleSection: post.category,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: 'en',
+    author: {'@type': 'Person', name: 'Ephantus Dume'},
+    publisher: {'@type': 'Organization', name: 'Ephantus Dume'},
+    mainEntityOfPage: {'@type': 'WebPage', '@id': canonical}
+  };
+  let schema = document.getElementById('article-structured-data');
+  if (!schema) {
+    schema = document.createElement('script');
+    schema.id = 'article-structured-data';
+    schema.type = 'application/ld+json';
+    document.head.appendChild(schema);
+  }
+  schema.textContent = JSON.stringify(structuredData);
+  root.innerHTML = `<div class="label">${esc(post.category)}</div><h1>${esc(post.title)}</h1><div class="meta">${esc(post.date)} · Ephantus Dume</div><div class="content">${post.content.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+}
 </script></body></html>

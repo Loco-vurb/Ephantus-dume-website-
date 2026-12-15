@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loco-vurb.github.io/Ephantus-dume-website-/sitemap.xml
