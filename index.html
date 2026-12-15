@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ephantus Dume — thoughtful writing on politics, leadership, current affairs, community development and life.">
+<title>Ephantus Dume | Ideas. Leadership. Society. Life.</title>
+<style>
+:root{--ink:#17231f;--muted:#68756e;--green:#173c30;--gold:#c69b55;--paper:#fbfaf6;--line:#e7e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Georgia,serif}
+.wrap{width:min(1080px,92%);margin:auto}header{background:var(--green);color:#fff;border-bottom:4px solid var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0}.brand{font:700 25px Arial,sans-serif;text-decoration:none;color:white}
+.tag{font:11px Arial,sans-serif;letter-spacing:2px;color:#d9e4dc;text-transform:uppercase;margin-top:7px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font:14px Arial,sans-serif}
+.hero{padding:66px 0;background:linear-gradient(115deg,#173c30,#244c3d);color:white}.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e1c18a}
+h1{font:700 clamp(38px,6vw,62px)/1.1 Arial,sans-serif;margin:14px 0;max-width:760px}.hero p{font-size:19px;color:#e4ebe5;max-width:680px}
+.btn{display:inline-block;background:var(--gold);color:#17231f;padding:11px 18px;text-decoration:none;font:700 13px Arial,sans-serif;border-radius:3px}
+section{padding:48px 0}.section-head{margin-bottom:22px}h2{font:700 27px Arial,sans-serif;margin:0}.sub{color:var(--muted);margin:6px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}.controls input,.controls select{padding:11px;border:1px solid var(--line);background:white;font:14px Arial,sans-serif;border-radius:3px}
+.controls input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:white;border:1px solid var(--line);padding:21px;display:flex;flex-direction:column;min-height:230px}
+.label{font:700 10px Arial,sans-serif;color:#8b6a35;letter-spacing:1.3px;text-transform:uppercase}
+h3{font:700 19px/1.35 Arial,sans-serif;margin:11px 0}.card p{font-size:14px;color:var(--muted);margin:0 0 15px;flex:1}
+.meta{font:11px Arial,sans-serif;color:#89928c;margin-bottom:9px}.read{font:700 13px Arial,sans-serif;color:var(--green);text-decoration:none}
+.empty{padding:25px;background:white;border:1px solid var(--line);color:var(--muted)}
+.about{background:#f0eee7}.about-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.quote{border-left:4px solid var(--gold);padding:18px 22px;background:white;font-size:19px}
+.contact{background:var(--green);color:white}.contact p{color:#dce6df;max-width:650px}
+footer{padding:22px 0;background:#10251e;color:#dce6df;font:12px Arial,sans-serif}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.about-inner{grid-template-columns:1fr}.hero{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><a class="brand" href="index.html">Ephantus Dume</a><div class="tag">Ideas. Leadership. Society. Life.</div></div>
+<nav><a href="#articles">Articles</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Independent perspectives • Thoughtful conversations</div>
+<h1>Ideas that inform.<br>Conversations that matter.</h1>
+<p>A space for mature discussions on leadership, current affairs, community development and the lessons we learn through everyday life.</p><a class="btn" href="#articles">Read the articles</a></div></section>
+<section id="articles" class="wrap"><div class="section-head"><h2>Latest articles</h2><p class="sub">Fresh perspectives and conversations from Ephantus Dume.</p></div>
+<div class="controls"><input id="search" type="search" placeholder="Search articles…" aria-label="Search articles"><select id="category" aria-label="Filter by category"><option value="">All topics</option></select></div>
+<div id="article-list" class="grid" aria-live="polite"></div></section>
+<section id="about" class="about"><div class="wrap about-inner"><div><div class="eyebrow">About this platform</div><h2 style="margin:10px 0 14px">Welcome to Ephantus Dume</h2>
+<p>This is an independent writing platform for observations, questions and conversations about the issues shaping our communities and everyday lives.</p>
+<p>The aim is to encourage informed, respectful and balanced discussion — putting ideas before personalities, facts before rumours and solutions before blame.</p></div>
+<div class="quote">“A good discussion does not require everyone to agree. It requires us to listen, think and engage with respect.”</div></div></section>
+<section id="contact" class="contact"><div class="wrap"><div class="eyebrow">Join the conversation</div><h2 style="margin:10px 0">Have a topic worth discussing?</h2><p>For feedback, collaboration or article suggestions, contact: <strong>Replace with your public email address</strong>.</p></div></section>
+</main><footer><div class="wrap">© 2026 Ephantus Dume. All rights reserved.</div></footer>
+<script src="articles.js"></script>
+<script>
+const list=document.getElementById('article-list'), search=document.getElementById('search'), category=document.getElementById('category');
+const cats=[...new Set(articles.map(a=>a.category))].sort();
+cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;category.appendChild(o)});
+function render(){const q=search.value.toLowerCase(), c=category.value;
+const found=articles.filter(a=>(!c||a.category===c)&&(`${a.title} ${a.excerpt} ${a.category}`).toLowerCase().includes(q));
+list.innerHTML='';
+if(!found.length){list.innerHTML='<div class="empty">No articles match your search yet.</div>';return}
+found.sort((a,b)=>b.date.localeCompare(a.date)).forEach(a=>{const el=document.createElement('article');el.className='card';
+el.innerHTML=`<div class="label">${escapeHtml(a.category)}</div><h3>${escapeHtml(a.title)}</h3><div class="meta">${escapeHtml(a.date)}</div><p>${escapeHtml(a.excerpt)}</p><a class="read" href="article.html?id=${encodeURIComponent(a.id)}">Read article →</a>`;
+list.appendChild(el)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+</script>
+</body></html>
