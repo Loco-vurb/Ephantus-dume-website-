@@ -68,7 +68,7 @@ const found=articles.filter(a=>(!c||a.category===c)&&(`${a.title} ${a.excerpt} $
 list.innerHTML='';
 if(!found.length){list.innerHTML='<div class="empty">No articles match your search yet.</div>';return}
 found.sort((a,b)=>b.date.localeCompare(a.date)).forEach(a=>{const el=document.createElement('article');el.className='card';
-el.innerHTML=`<div class="label">${escapeHtml(a.category)}</div><h3>${escapeHtml(a.title)}</h3><div class="meta">${escapeHtml(a.date)}</div><p>${escapeHtml(a.excerpt)}</p><a class="read" href="article.html?id=${encodeURIComponent(a.id)}">Read article →</a>`;
+el.innerHTML=`<div class="label">${escapeHtml(a.category)}</div><h3>${escapeHtml(a.title)}</h3><div class="meta">${escapeHtml(a.date)}</div><p>${escapeHtml(a.excerpt)}</p><a class="read" href="articles/${encodeURIComponent(a.id)}.html">Read article →</a>`;
 list.appendChild(el)})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 search.addEventListener('input',render);category.addEventListener('change',render);render();

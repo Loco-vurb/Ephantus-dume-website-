@@ -41,7 +41,7 @@ if (!post) {
   root.innerHTML = '<h1>Article not found</h1><p>Please return to the article list.</p>';
 } else {
   const title = `${post.title} | Ephantus Dume`;
-  const canonical = new URL(`article.html?id=${encodeURIComponent(post.id)}`, location.href).href;
+  const canonical = new URL(`articles/${encodeURIComponent(post.id)}.html`, location.href).href;
   document.title = title;
   document.querySelector('link[rel="canonical"]').href = canonical;
   setMeta('name', 'description', post.excerpt);
