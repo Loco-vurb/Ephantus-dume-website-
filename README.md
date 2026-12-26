@@ -4,6 +4,8 @@
 - `index.html` — public homepage, searchable/filterable article list
 - `article.html` — individual article reader
 - `articles.js` — article content database
+- `styles.css` — shared editorial styling for the homepage and article pages
+- `favicon.svg` — lightweight site icon
 - `admin.html` — browser-based publisher dashboard
 
 ## Publishing setup (one time)
