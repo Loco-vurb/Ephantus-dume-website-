@@ -178,6 +178,14 @@ h2 {
   box-shadow: 0 2px 8px rgb(36 33 30 / 3%);
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
+.card-cover {
+  width: calc(100% + 48px);
+  height: 190px;
+  margin: -26px -24px 22px;
+  object-fit: cover;
+  background: var(--line);
+}
+.card-subtitle { margin: -2px 0 12px; color: var(--ink); font: 16px/1.45 var(--serif); }
 .card:hover {
   transform: translateY(-4px);
   border-color: #cdb9a6;
@@ -257,6 +265,8 @@ article h1 {
 article .meta { margin: 0 0 35px; }
 .content { border-top: 1px solid var(--line); padding-top: 28px; }
 .content p { margin: 0 0 23px; color: #393530; font: 17px/1.9 var(--serif); }
+.article-subtitle { margin: -4px 0 17px; color: var(--muted); font: 21px/1.5 var(--serif); }
+.article-cover { display: block; width: 100%; max-height: 520px; margin: 0 0 32px; object-fit: cover; }
 body > footer { margin-top: 58px; }
 
 @media (max-width: 760px) {
@@ -275,6 +285,7 @@ body > footer { margin-top: 58px; }
   .controls input, .controls select { width: 100%; min-height: 48px; }
   .grid { grid-template-columns: 1fr; gap: 11px; }
   .card { min-height: 0; padding: 24px 21px; }
+  .card-cover { width: calc(100% + 42px); height: 210px; margin: -24px -21px 20px; }
   .card h3 { font-size: 26px; }
   .about-inner { grid-template-columns: 1fr; gap: 28px; }
   .quote { padding: 23px 24px; font-size: 22px; }

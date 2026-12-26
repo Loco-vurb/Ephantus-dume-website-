@@ -1,147 +1,361 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Publisher Dashboard | Ephantus Dume</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Private publisher dashboard for Ephantus Dume.">
+<title>Publisher | Ephantus Dume</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{--ink:#17231f;--muted:#68756e;--green:#173c30;--gold:#c69b55;--paper:#fbfaf6;--line:#e7e4dc;--red:#9a3b32}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans-serif}
-header{background:var(--green);color:white;border-bottom:4px solid var(--gold);padding:20px 0}.wrap{width:min(980px,94%);margin:auto}
-h1{font-size:24px;margin:0}.muted{color:var(--muted)}header .muted{color:#dce6df}
-main{padding:28px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin:0 0 20px}
-h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d8d8d0;border-radius:4px;font:14px Arial,sans-serif;background:#fff;color:var(--ink)}
-textarea{min-height:110px;resize:vertical}.content{min-height:230px}
-button,.linkbtn{border:0;border-radius:4px;padding:12px 17px;background:var(--green);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-button.secondary{background:#e9eee9;color:var(--green)}button.gold{background:var(--gold);color:#17231f}
-button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.note{background:#f5f2e9;border-left:4px solid var(--gold);padding:12px 14px;font-size:13px}
-.status{padding:10px 12px;background:#eef3ee;border-radius:4px;margin-top:12px;white-space:pre-wrap;font-size:13px}
-.warning{color:var(--red)}small{color:var(--muted)}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+:root{color-scheme:light;--ink:#24211e;--muted:#6f685f;--accent:#a84223;--paper:#f6f1e8;--surface:#fffdf8;--line:#e4ddd2;--serif:Georgia,"Times New Roman",serif;--sans:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{width:min(1040px,calc(100% - 36px));margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}.top{min-height:82px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:600 21px/1 var(--serif);letter-spacing:-.04em;text-decoration:none}.tag{display:block;margin-top:7px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.top-link{font-size:12px;color:var(--accent)}main{padding:32px 0 70px}h1,h2,h3,p{margin-top:0}h1{font:500 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.05em;margin-bottom:8px}h2{font:500 27px/1.15 var(--serif);letter-spacing:-.03em;margin-bottom:8px}h3{font:500 20px/1.25 var(--serif);margin-bottom:7px}
+.intro{color:var(--muted);margin-bottom:25px}.eyebrow{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.panel{padding:clamp(19px,4vw,30px);margin:0 0 18px;border:1px solid var(--line);background:var(--surface)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.hint,small{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.full{grid-column:1/-1}
+label{display:block;margin:12px 0 6px;font-size:12px;font-weight:700}input,select,textarea{width:100%;min-height:46px;padding:11px 12px;border:1px solid #d6cfc3;border-radius:0;background:#fff;color:var(--ink);font:15px var(--sans)}textarea{min-height:110px;resize:vertical}#content{min-height:230px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #c45a32;outline-offset:2px}
+input[type=file]{padding:8px;font-size:13px}button,.button{min-height:45px;padding:11px 16px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:white;font:700 12px var(--sans);letter-spacing:.03em;cursor:pointer;text-align:center;text-decoration:none}
+button.secondary,.button.secondary{background:transparent;color:var(--ink)}button.accent{border-color:var(--accent);background:var(--accent)}button.danger{border-color:#8d342d;background:#8d342d}button.small{min-height:37px;padding:8px 11px;font-size:11px}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.actions > *{flex:0 0 auto}.status{min-height:22px;margin:14px 0 0;padding:10px 12px;background:#f0ece3;color:#514a41;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#faece8;color:#8d342d}.status.success{background:#eaf1e8;color:#284d36}
+.note{margin-top:14px;padding:13px 15px;border-left:2px solid #c45a32;background:#f4eee4;color:#5f574e;font-size:12px}.note strong{color:var(--ink)}.note a{color:var(--accent)}
+.cover-row{display:flex;align-items:center;gap:16px;margin-top:12px}.cover-preview{display:none;width:120px;height:84px;object-fit:cover;border:1px solid var(--line)}.cover-preview.visible{display:block}
+.list{display:grid;gap:0}.article-row,.draft-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.article-details{min-width:0}.article-details p{margin:0;color:var(--muted);font-size:12px}.row-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.empty{padding:20px 0;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+.toolbar{display:flex;align-items:center;gap:9px}.toolbar-count{color:var(--muted);font-size:12px}
+dialog{width:min(800px,calc(100% - 24px));max-width:none;max-height:90dvh;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--ink)}dialog::backdrop{background:rgb(22 20 18 / 72%)}.dialog-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--surface);border-bottom:1px solid var(--line);z-index:1}.dialog-head h2{font-size:20px;margin:0}iframe{display:block;width:100%;height:min(74dvh,800px);border:0;background:var(--paper)}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.top{min-height:72px}.top-link{font-size:11px}main{padding-top:24px}.grid{grid-template-columns:1fr;gap:0}.panel{padding:17px;margin-bottom:13px}.panel-head{flex-direction:column;gap:5px}.actions{display:grid;grid-template-columns:1fr}.actions>*{width:100%}.article-row,.draft-row{align-items:flex-start;flex-direction:column}.row-actions{width:100%;justify-content:flex-start}.row-actions button{flex:1}.cover-row{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Ephantus Dume — Publisher Dashboard</h1><div class="muted">Write, save and publish articles to your website.</div></div></header>
+<header><div class="wrap top"><div><a class="brand" href="index.html">Ephantus Dume</a><span class="tag">Publisher's desk · private workspace</span></div><a class="top-link" href="index.html">View the website ↗</a></div></header>
 <main class="wrap">
-<section class="panel">
-<h2>1. Connect your website (one-time setup)</h2>
-<p class="muted">This dashboard publishes by updating the <code>articles.js</code> file in your GitHub website repository. Your GitHub token is used only in this open browser tab and is not saved by this page.</p>
+<div class="eyebrow">Editorial workspace</div><h1>Publisher's desk</h1><p class="intro">Write, preview, and manage the stories on your website.</p>
+
+<section class="panel" aria-labelledby="connection-title">
+<div class="panel-head"><div><h2 id="connection-title">Connect to GitHub</h2><p class="hint">Your publishing key stays in this tab and is cleared when you disconnect.</p></div></div>
 <div class="grid">
-<div><label for="owner">GitHub username / account</label><input id="owner" placeholder="e.g. ephantusdume"></div>
-<div><label for="repo">Repository name</label><input id="repo" placeholder="e.g. ephantus-dume-site"></div>
-<div><label for="branch">Branch</label><input id="branch" value="main"></div>
-<div><label for="token">GitHub access token</label><input id="token" type="password" autocomplete="off" placeholder="Paste token with repository Contents read/write access"></div>
+<div><label for="owner">GitHub account</label><input id="owner" value="loco-vurb" autocomplete="username"></div>
+<div><label for="repo">Repository name</label><input id="repo" value="Ephantus-dume-website-" autocomplete="off"></div>
+<div><label for="branch">Branch</label><input id="branch" value="main" autocomplete="off"></div>
+<div><label for="token">Fine-grained access token</label><input id="token" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Paste token here"></div>
 </div>
-<div class="note" style="margin-top:14px"><strong>Security:</strong> Create a GitHub fine-grained personal access token limited to this one repository, with Contents: Read and write. Do not share it with anyone. For extra safety, revoke it in GitHub settings after use and create another when needed. Never place it in a public file.</div>
-<div class="actions"><button id="connect">Connect &amp; load articles</button><a class="linkbtn" style="background:#555" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create GitHub token</a></div>
-<div id="connection" class="status" role="status">Not connected yet.</div>
+<div class="note"><strong>Safer setup:</strong> Create a fine-grained personal access token for <em>only</em> this repository, grant <strong>Contents: Read and write</strong>, and set an expiry. Never share it or use a public/shared device. This static website cannot hide a server secret; this page keeps your token in memory only, never in localStorage or a repository file. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a>.</div>
+<div class="actions"><button id="connect" type="button">Connect and load articles</button><button id="disconnect" class="secondary" type="button" disabled>Disconnect and clear token</button></div>
+<p id="connection-status" class="status" role="status" aria-live="polite">Not connected.</p>
 </section>
 
-<section class="panel">
-<h2>2. Write an article</h2>
+<section class="panel" aria-labelledby="editor-title">
+<div class="panel-head"><div><div class="eyebrow">Compose</div><h2 id="editor-title">Write an article</h2></div><span id="edit-label" class="toolbar-count">New article</span></div>
 <div class="grid">
-<div><label for="title">Article headline</label><input id="title" placeholder="Write a clear, engaging headline"></div>
-<div><label for="category">Category</label><select id="category"><option>Politics &amp; Leadership</option><option>Current Affairs</option><option>Community &amp; Development</option><option>Motivation &amp; Life Lessons</option><option>Family &amp; Society</option><option>Faith &amp; Reflection</option><option>Opinion &amp; Analysis</option></select></div>
+<div><label for="title">Title</label><input id="title" maxlength="180" placeholder="A clear, engaging headline"></div>
+<div><label for="subtitle">Subtitle <small>(optional)</small></label><input id="subtitle" maxlength="220" placeholder="A line that gives the story context"></div>
+<div><label for="category">Category</label><select id="category">
+<option>Politics &amp; Leadership</option><option>Current Affairs</option><option>Community &amp; Development</option><option>Motivation &amp; Life Lessons</option><option>Family &amp; Society</option><option>Faith &amp; Reflection</option><option>Opinion &amp; Analysis</option>
+</select></div>
 <div><label for="date">Publication date</label><input id="date" type="date"></div>
-<div><label for="excerpt">Short introduction / excerpt</label><textarea id="excerpt" style="min-height:75px" placeholder="A short summary shown on the homepage"></textarea></div>
+<div class="full"><label for="excerpt">Short introduction</label><textarea id="excerpt" maxlength="500" placeholder="A short introduction shown in article listings and search previews."></textarea></div>
 </div>
-<label for="body">Full article</label>
-<textarea id="body" class="content" placeholder="Write your article here. Leave a blank line between paragraphs."></textarea>
-<div class="actions"><button class="secondary" id="saveDraft">Save draft on this device</button><button class="gold" id="publish" disabled>Publish article</button></div>
-<div id="publishStatus" class="status" role="status">Connect your GitHub website above before publishing.</div>
+<label for="cover">Cover image <small>(optional; optimized to WebP before upload)</small></label><input id="cover" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="cover-row"><img id="cover-preview" class="cover-preview" alt="Selected article cover preview"><span id="cover-note" class="hint">Choose a photo from your phone or computer.</span><button id="remove-cover" class="secondary small" type="button" hidden>Remove cover</button></div>
+<label for="content">Main article</label><textarea id="content" placeholder="Write your article here. Leave a blank line between paragraphs."></textarea>
+<div class="actions"><button id="save-draft" class="secondary" type="button">Save draft on this device</button><button id="preview" class="secondary" type="button">Preview article</button><button id="publish" class="accent" type="button" disabled>Publish article</button><button id="cancel-edit" class="secondary" type="button" hidden>Cancel edit</button></div>
+<p id="editor-status" class="status" role="status" aria-live="polite">Connect to GitHub before publishing.</p>
 </section>
 
-<section class="panel">
-<h2>3. Your articles</h2>
-<p class="muted">Articles currently in the website's article file.</p>
-<div id="existing" class="muted">Connect to load your articles.</div>
-<div class="actions"><button class="secondary" id="download" disabled>Download articles.js backup</button></div>
+<section class="panel" aria-labelledby="drafts-title">
+<div class="panel-head"><div><div class="eyebrow">Private to this browser</div><h2 id="drafts-title">Drafts</h2><p class="hint">Drafts are stored on this device only and are never committed or shown publicly.</p></div><span id="draft-count" class="toolbar-count">0 drafts</span></div>
+<div id="draft-list" class="list"></div>
 </section>
-<p><a href="index.html">← View website homepage</a></p>
+
+<section class="panel" aria-labelledby="published-title">
+<div class="panel-head"><div><div class="eyebrow">Live content</div><h2 id="published-title">Published articles</h2><p class="hint">Edit a story or unpublish it from the public site.</p></div><button id="download" class="secondary small" type="button" disabled>Download backup</button></div>
+<div id="published-list" class="list"><div class="empty">Connect to load published articles.</div></div>
+</section>
 </main>
+<dialog id="preview-dialog" aria-labelledby="preview-title"><div class="dialog-head"><h2 id="preview-title">Article preview</h2><button id="close-preview" class="secondary small" type="button">Close preview</button></div><iframe id="preview-frame" title="Preview of your article" sandbox></iframe></dialog>
+<script src="scripts/publisher-core.js"></script>
 <script>
-let currentArticles = [];
-let fileSha = null;
-let connected = false;
-let rawFile = "";
-const $ = id => document.getElementById(id);
-const status = (id, msg, bad=false) => { $(id).textContent=msg; $(id).className='status'+(bad?' warning':''); };
-const today = new Date(); $('date').value = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-function parseArticles(source) {
-  // The published articles.js is JavaScript. Evaluate only its trusted repository-owned
-  // declaration after fetching it from the user's own private/public repository.
-  const match = source.match(/const\s+articles\s*=\s*(\[[\s\S]*\])\s*;?/);
-  if (!match) throw new Error("Could not read articles.js. Please keep the standard articles.js format.");
-  return (new Function("return ("+match[1]+")"))();
-}
-function jsString(s){return JSON.stringify(String(s));}
-function serialize(list){
-  return `/* Managed from the Ephantus Dume Publisher Dashboard. */\nconst articles = ${JSON.stringify(list,null,2)};\n`;
-}
-async function api(path, opts={}) {
-  const token=$('token').value.trim();
-  const res=await fetch('https://api.github.com'+path,{...opts,headers:{
-    'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,
-    'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json',...(opts.headers||{})
-  }});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.message||('GitHub request failed: '+res.status));
+"use strict";
+const core=window.PublisherCore;
+const $=(id)=>document.getElementById(id);
+const DRAFTS_KEY="ephantusDumePrivateDrafts";
+let token="";
+let connected=false;
+let articles=[];
+let loadedArticlesSha="";
+let editingId="";
+let activeDraftId="";
+let stagedImage=null;
+let originalCover="";
+let drafts=[];
+const siteUrl=core.SITE_URL;
+const localToday=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+function setStatus(id,message,type=""){const element=$(id);element.textContent=message;element.className="status"+(type===true?" error":type?" "+type:"")}
+function setBusy(busy){$("publish").disabled=busy||!connected;$("connect").disabled=busy;$("save-draft").disabled=busy}
+function decodeBase64(value){const binary=atob(value.replace(/\s/g,""));const bytes=Uint8Array.from(binary,(character)=>character.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function encodeBase64(value){const bytes=new TextEncoder().encode(value);let binary="";for(let start=0;start<bytes.length;start+=0x8000)binary+=String.fromCharCode(...bytes.subarray(start,start+0x8000));return btoa(binary)}
+async function api(path,options={}){
+  const response=await fetch("https://api.github.com"+path,{...options,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",...(options.headers||{})}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.message||("GitHub request failed ("+response.status+")."));
   return data;
 }
-$('connect').onclick=async()=>{
-  const owner=$('owner').value.trim(),repo=$('repo').value.trim(),branch=$('branch').value.trim()||'main';
-  if(!owner||!repo||!$('token').value.trim()){status('connection','Enter your GitHub account, repository, and token.',true);return}
-  status('connection','Connecting…');
+function repositoryPath(path){return "/repos/"+encodeURIComponent($("owner").value.trim())+"/"+encodeURIComponent($("repo").value.trim())+path}
+function branchRefPath(){return $("branch").value.trim().split("/").map(encodeURIComponent).join("/")}
+function validRepositoryDetails(){
+  if(!/^[A-Za-z0-9_.-]+$/.test($("owner").value.trim())||!/^[A-Za-z0-9_.-]+$/.test($("repo").value.trim())||!$("branch").value.trim()){
+    throw new Error("Enter a valid GitHub account, repository name, and branch.");
+  }
+}
+async function loadArticles(){
+  validRepositoryDetails();
+  if(!token)throw new Error("Paste your fine-grained GitHub token first.");
+  const file=await api(repositoryPath("/contents/articles.js?ref="+encodeURIComponent($("branch").value.trim())));
+  if(!file.content)throw new Error("Could not read articles.js from this branch.");
+  articles=core.parseArticles(decodeBase64(file.content));
+  loadedArticlesSha=file.sha;
+  connected=true;
+  $("disconnect").disabled=false;
+  $("download").disabled=false;
+  $("publish").disabled=false;
+  renderPublished();
+}
+$("connect").addEventListener("click",async()=>{
+  token=$("token").value.trim();
+  setStatus("connection-status","Connecting and reading your published articles…");
+  $("connect").disabled=true;
+  try{await loadArticles();setStatus("connection-status","Connected. Loaded "+articles.length+" published articles.","success");setStatus("editor-status","Ready to save a private draft or publish an article.");}
+  catch(error){token="";connected=false;$("token").value="";$("disconnect").disabled=true;$("publish").disabled=true;$("download").disabled=true;setStatus("connection-status",error.message,true);$("connect").disabled=false}
+});
+$("disconnect").addEventListener("click",()=>{
+  token="";$("token").value="";connected=false;loadedArticlesSha="";$("publish").disabled=true;$("download").disabled=true;$("disconnect").disabled=true;
+  setStatus("connection-status","Disconnected. The token has been cleared from this tab.");
+});
+function collectArticle(){
+  const title=$("title").value.trim(),date=$("date").value,excerpt=$("excerpt").value.trim(),body=$("content").value.trim();
+  if(!title||!date||!excerpt||!body)throw new Error("Complete the title, date, short introduction, and main article first.");
+  const timestamp=Date.parse(date+"T00:00:00Z");
+  if(!Number.isFinite(timestamp)||new Date(timestamp).toISOString().slice(0,10)!==date)throw new Error("Choose a valid publication date.");
+  const id=articles.some((article)=>article.id===editingId)?editingId:core.createArticleId(title,date);
+  if(articles.some((article)=>article.id===id&&id!==editingId))throw new Error("An article with this title and date already exists.");
+  const article={id,title,category:$("category").value,date,excerpt,content:body.split(/\n\s*\n/).map((paragraph)=>paragraph.trim()).filter(Boolean)};
+  const subtitle=$("subtitle").value.trim();
+  if(subtitle)article.subtitle=subtitle;
+  const cover=stagedImage?stagedImage.path:(originalCover||"");
+  if(cover)article.coverImage=cover;
+  return article;
+}
+function readDrafts(){
   try{
-    const data=await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/articles.js?ref=${encodeURIComponent(branch)}`);
-    fileSha=data.sha; rawFile=atob(data.content.replace(/\n/g,'')); currentArticles=parseArticles(rawFile); connected=true;
-    $('publish').disabled=false;$('download').disabled=false;
-    status('connection',`Connected. Loaded ${currentArticles.length} articles from ${owner}/${repo}.`);
-    renderExisting();
-  }catch(e){connected=false;$('publish').disabled=true;status('connection',e.message,true)}
-};
-function renderExisting(){
-  $('existing').innerHTML='';
-  if(!currentArticles.length){$('existing').textContent='No articles found.';return}
-  currentArticles.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(a=>{
-    const row=document.createElement('div');row.style.cssText='padding:10px 0;border-bottom:1px solid #eee';
-    const strong=document.createElement('strong');strong.textContent=a.title;
-    const meta=document.createElement('div');meta.className='muted';meta.textContent=(a.category||'')+' · '+(a.date||'');
-    row.append(strong,meta);$('existing').append(row);
+    const saved=JSON.parse(localStorage.getItem(DRAFTS_KEY)||"[]");
+    if(!Array.isArray(saved))throw new Error("Saved drafts are not in the expected format.");
+    return saved;
+  }catch(error){setStatus("editor-status","Could not load this browser's saved drafts: "+error.message,true);return []}
+}
+drafts=readDrafts();
+function storeDrafts(){
+  try{localStorage.setItem(DRAFTS_KEY,JSON.stringify(drafts));renderDrafts();return true}
+  catch(error){setStatus("editor-status","Could not save the draft on this device: "+error.message,true);return false}
+}
+function loadIntoEditor(article,isDraft=false){
+  activeDraftId=isDraft?article.id:"";
+  editingId=articles.some((published)=>published.id===article.id)?article.id:(article.articleId||"");
+  $("title").value=article.title||"";
+  $("subtitle").value=article.subtitle||"";
+  $("category").value=article.category||"Politics & Leadership";
+  $("date").value=article.date||localToday();
+  $("excerpt").value=article.excerpt||"";
+  $("content").value=(article.content||[]).join("\n\n");
+  originalCover=article.coverImage||"";
+  stagedImage=article.coverDataUrl?{path:article.coverImage,base64:article.coverDataUrl.slice(article.coverDataUrl.indexOf(",")+1),dataUrl:article.coverDataUrl}:null;$("cover").value="";
+  const preview=$("cover-preview");
+  if(stagedImage){preview.src=stagedImage.dataUrl;preview.classList.add("visible");$("cover-note").textContent="Optimized cover image saved with this draft";$("remove-cover").hidden=false}
+  else if(originalCover){preview.src=originalCover;preview.classList.add("visible");$("cover-note").textContent="Current cover image";$("remove-cover").hidden=false}
+  else{preview.removeAttribute("src");preview.classList.remove("visible");$("cover-note").textContent="Choose a photo from your phone or computer.";$("remove-cover").hidden=true}
+  $("edit-label").textContent=(isDraft?"Editing draft":article.id?"Editing published article":"New article");
+  $("cancel-edit").hidden=false;
+  $("editor-title").textContent=isDraft?"Edit draft":"Edit article";
+  setStatus("editor-status",isDraft?"Draft loaded. Save changes or publish when ready.":"Article loaded. Your changes will go live only after publishing.");
+  window.scrollTo({top:$("editor-title").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});
+}
+function resetEditor(){
+  editingId="";activeDraftId="";stagedImage=null;originalCover="";
+  ["title","subtitle","excerpt","content","cover"].forEach((id)=>$(id).value="");
+  $("category").value="Politics & Leadership";$("date").value=localToday();
+  $("cover-preview").removeAttribute("src");$("cover-preview").classList.remove("visible");
+  $("cover-note").textContent="Choose a photo from your phone or computer.";$("remove-cover").hidden=true;
+  $("edit-label").textContent="New article";$("editor-title").textContent="Write an article";$("cancel-edit").hidden=true;
+}
+$("cancel-edit").addEventListener("click",()=>{resetEditor();setStatus("editor-status","Editing cancelled. No public content was changed.");});
+function renderDrafts(){
+  const list=$("draft-list");list.replaceChildren();$("draft-count").textContent=drafts.length+" draft"+(drafts.length===1?"":"s");
+  if(!drafts.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No private drafts saved on this device.";list.append(empty);return}
+  drafts.slice().sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).forEach((draft)=>{
+    const row=document.createElement("div");row.className="draft-row";
+    const details=document.createElement("div");details.className="article-details";
+    const title=document.createElement("h3");title.textContent=draft.title||"Untitled draft";
+    const meta=document.createElement("p");meta.textContent=(draft.category||"No category")+" · Saved "+new Date(draft.updatedAt||Date.now()).toLocaleDateString();
+    details.append(title,meta);
+    const actions=document.createElement("div");actions.className="row-actions";
+    const edit=document.createElement("button");edit.type="button";edit.className="secondary small";edit.textContent="Open draft";edit.addEventListener("click",()=>loadIntoEditor(draft,true));
+    const remove=document.createElement("button");remove.type="button";remove.className="danger small";remove.textContent="Delete";remove.addEventListener("click",()=>{if(!confirm("Delete this draft from this device?"))return;drafts=drafts.filter((entry)=>entry.id!==draft.id);if(activeDraftId===draft.id)resetEditor();storeDrafts();});
+    actions.append(edit,remove);row.append(details,actions);list.append(row);
   });
 }
-$('saveDraft').onclick=()=>{
-  const draft={title:$('title').value,category:$('category').value,date:$('date').value,excerpt:$('excerpt').value,body:$('body').value};
-  localStorage.setItem('ephantusDumeDraft',JSON.stringify(draft));
-  status('publishStatus','Draft saved on this device. It is not public until you publish it.');
-};
-try{const d=JSON.parse(localStorage.getItem('ephantusDumeDraft')||'null');if(d){$('title').value=d.title||'';$('category').value=d.category||$('category').value;$('date').value=d.date||$('date').value;$('excerpt').value=d.excerpt||'';$('body').value=d.body||''}}catch(e){}
-$('publish').onclick=async()=>{
-  if(!connected){status('publishStatus','Connect to your GitHub website first.',true);return}
-  const title=$('title').value.trim(),excerpt=$('excerpt').value.trim(),body=$('body').value.trim(),date=$('date').value;
-  if(!title||!excerpt||!body||!date){status('publishStatus','Please complete the headline, date, short introduction and full article.',true);return}
-  const id=title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+date;
-  if(currentArticles.some(a=>a.id===id)){status('publishStatus','An article with this generated ID already exists. Change the headline or date.',true);return}
-  const article={id,title,category:$('category').value,date,excerpt,content:body.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)};
-  const next=[...currentArticles,article];const content=btoa(unescape(encodeURIComponent(serialize(next))));
-  const owner=$('owner').value.trim(),repo=$('repo').value.trim(),branch=$('branch').value.trim()||'main';
-  $('publish').disabled=true;status('publishStatus','Publishing article…');
+function renderPublished(){
+  const list=$("published-list");list.replaceChildren();
+  if(!articles.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No published articles found.";list.append(empty);return}
+  articles.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach((article)=>{
+    const row=document.createElement("div");row.className="article-row";
+    const details=document.createElement("div");details.className="article-details";
+    const title=document.createElement("h3");title.textContent=article.title;
+    const meta=document.createElement("p");meta.textContent=(article.category||"")+" · "+(article.date||"");
+    details.append(title,meta);
+    const actions=document.createElement("div");actions.className="row-actions";
+    const edit=document.createElement("button");edit.type="button";edit.className="secondary small";edit.textContent="Edit";edit.addEventListener("click",()=>loadIntoEditor(article));
+    const open=document.createElement("a");open.className="button secondary small";open.textContent="View";open.href="articles/"+encodeURIComponent(article.id)+".html";open.target="_blank";open.rel="noopener";
+    const unpublish=document.createElement("button");unpublish.type="button";unpublish.className="danger small";unpublish.textContent="Unpublish";unpublish.addEventListener("click",()=>unpublishArticle(article));
+    actions.append(edit,open,unpublish);row.append(details,actions);list.append(row);
+  });
+}
+renderDrafts();
+$("save-draft").addEventListener("click",()=>{
+  const existingPublished=articles.some((article)=>article.id===editingId);
+  const draftId=activeDraftId||(existingPublished?editingId:"draft-"+Date.now().toString(36));
+  const article={
+    id:draftId,
+    articleId:existingPublished?editingId:"",
+    title:$("title").value.trim(),
+    subtitle:$("subtitle").value.trim(),
+    category:$("category").value,
+    date:$("date").value,
+    excerpt:$("excerpt").value.trim(),
+    content:$("content").value.trim().split(/\n\s*\n/).map((paragraph)=>paragraph.trim()).filter(Boolean),
+    updatedAt:new Date().toISOString()
+  };
+  const cover=stagedImage?stagedImage.path:originalCover;
+  if(cover)article.coverImage=cover;
+  if(stagedImage)article.coverDataUrl=stagedImage.dataUrl;
+  const existing=drafts.findIndex((draft)=>draft.id===draftId);
+  if(existing>=0)drafts[existing]=article;else drafts.push(article);
+  if(storeDrafts()){activeDraftId=draftId;if(!editingId)editingId="";setStatus("editor-status","Draft saved privately on this device. It has not been uploaded or published.","success")}
+});
+
+function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read the optimized image."));reader.readAsDataURL(blob)})}
+function canvasBlob(canvas,quality){return new Promise((resolve)=>canvas.toBlob(resolve,"image/webp",quality))}
+$("cover").addEventListener("change",async(event)=>{
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setStatus("editor-status","Choose a JPEG, PNG, or WebP image.",true);event.target.value="";return}
+  if(file.size>15*1024*1024){setStatus("editor-status","Choose an image smaller than 15 MB before optimization.",true);event.target.value="";return}
+  setStatus("editor-status","Optimizing your cover image on this device…");
   try{
-    const result=await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/articles.js`,{
-      method:'PUT',body:JSON.stringify({message:`Publish article: ${title}`,content,sha:fileSha,branch})
-    });
-    fileSha=result.content.sha;currentArticles=next;rawFile=serialize(next);renderExisting();
-    localStorage.removeItem('ephantusDumeDraft');
-    status('publishStatus','Published to your website repository. Your live site may take a few minutes to update.');
-    $('title').value='';$('excerpt').value='';$('body').value='';
-  }catch(e){status('publishStatus','Could not publish: '+e.message,true)}
-  finally{$('publish').disabled=false}
-};
-$('download').onclick=()=>{
-  const blob=new Blob([serialize(currentArticles)],{type:'text/javascript'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='articles.js';a.click();URL.revokeObjectURL(a.href);
-};
+    const image=new Image();const objectUrl=URL.createObjectURL(file);
+    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("This image could not be opened."));image.src=objectUrl});
+    if(image.width*image.height>40000000)throw new Error("Choose a smaller-resolution image (under 40 megapixels).");
+    const scale=Math.min(1,1600/image.width,1200/image.height);
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+    const context=canvas.getContext("2d");if(!context)throw new Error("Image optimization is unavailable in this browser.");
+    context.drawImage(image,0,0,canvas.width,canvas.height);URL.revokeObjectURL(objectUrl);
+    let optimized=await canvasBlob(canvas,.84);
+    if(!optimized)throw new Error("This browser could not encode the image as WebP.");
+    for(const quality of [.72,.6,.48]){if(optimized.size<=1000000)break;optimized=await canvasBlob(canvas,quality);if(!optimized)throw new Error("Image optimization failed.");}
+    if(optimized.size>1000000)throw new Error("The optimized image is still too large. Choose a smaller photo.");
+    const dataUrl=await blobToDataUrl(optimized);
+    stagedImage={path:"images/"+core.createArticleId($("title").value.trim()||"cover-image",$("date").value||localToday())+".webp",base64:dataUrl.slice(dataUrl.indexOf(",")+1),dataUrl,size:optimized.size};
+    $("cover-preview").src=dataUrl;$("cover-preview").classList.add("visible");$("cover-note").textContent="Optimized WebP · "+(optimized.size/1024).toFixed(0)+" KB";$("remove-cover").hidden=false;
+    setStatus("editor-status","Cover optimized for the web and ready to publish.","success");
+  }catch(error){setStatus("editor-status",error.message,true);event.target.value=""}
+});
+$("remove-cover").addEventListener("click",()=>{stagedImage=null;originalCover="";$("cover").value="";$("cover-preview").removeAttribute("src");$("cover-preview").classList.remove("visible");$("cover-note").textContent="No cover image selected.";$("remove-cover").hidden=true});
+
+function validateArticle(article){
+  if(!article.title||!article.category||!article.date||!article.excerpt||!article.content.length)throw new Error("Complete the title, category, date, short introduction, and main article first.");
+}
+function previewArticle(){
+  let article;
+  try{article=collectArticle();validateArticle(article)}catch(error){setStatus("editor-status",error.message,true);return}
+  let html=core.renderArticlePage(article,siteUrl).replace('href="../styles.css"','href="styles.css"');
+  if(stagedImage&&article.coverImage)html=html.replace('src="../'+article.coverImage+'"','src="'+stagedImage.dataUrl+'"');
+  else if(article.coverImage)html=html.replace('src="../'+article.coverImage+'"','src="'+article.coverImage+'"');
+  $("preview-frame").srcdoc=html;$("preview-dialog").showModal();
+}
+$("preview").addEventListener("click",previewArticle);
+$("close-preview").addEventListener("click",()=>$("preview-dialog").close());
+$("preview-dialog").addEventListener("click",(event)=>{if(event.target===$("preview-dialog"))$("preview-dialog").close()});
+
+async function commitChanges(nextArticles,extraFiles=[],removePaths=[],message){
+  validRepositoryDetails();
+  const currentFile=await api(repositoryPath("/contents/articles.js?ref="+encodeURIComponent($("branch").value.trim())));
+  if(currentFile.sha!==loadedArticlesSha)throw new Error("articles.js changed on GitHub since you connected. Reconnect to load the latest version, then retry.");
+  const ref=await api(repositoryPath("/git/ref/heads/"+branchRefPath()));
+  const parent=await api(repositoryPath("/git/commits/"+ref.object.sha));
+  const fileEntries=[
+    {path:"articles.js",content:encodeBase64(core.serializeArticles(nextArticles))},
+    ...extraFiles
+  ];
+  const blobs=await Promise.all(fileEntries.map(async(file)=>{
+    const blob=await api(repositoryPath("/git/blobs"),{method:"POST",body:JSON.stringify({content:file.content,encoding:"base64"})});
+    return {path:file.path,mode:"100644",type:"blob",sha:blob.sha};
+  }));
+  const tree=[...blobs,...removePaths.map((path)=>({path,mode:"100644",type:"blob",sha:null}))];
+  const treeResult=await api(repositoryPath("/git/trees"),{method:"POST",body:JSON.stringify({base_tree:parent.tree.sha,tree})});
+  const commit=await api(repositoryPath("/git/commits"),{method:"POST",body:JSON.stringify({message,tree:treeResult.sha,parents:[ref.object.sha]})});
+  await api(repositoryPath("/git/refs/heads/"+branchRefPath()),{method:"PATCH",body:JSON.stringify({sha:commit.sha,force:false})});
+  loadedArticlesSha=blobs.find((entry)=>entry.path==="articles.js").sha;
+  articles=nextArticles;
+  renderPublished();
+}
+function buildSiteChanges(article,previousArticle=null){
+  const next=[...articles.filter((existing)=>existing.id!==article.id),article].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const imageFiles=stagedImage?[{path:stagedImage.path,content:stagedImage.base64}]:[];
+  const oldImage=previousArticle&&previousArticle.coverImage;
+  const unusedOldImage=oldImage&&oldImage!==article.coverImage&&!next.some((entry)=>entry.coverImage===oldImage)?[oldImage]:[];
+  return {next,files:[...imageFiles,{path:"articles/"+article.id+".html",content:encodeBase64(core.renderArticlePage(article,siteUrl))},{path:"sitemap.xml",content:encodeBase64(core.buildSitemap(next,siteUrl))}],removals:unusedOldImage};
+}
+$("publish").addEventListener("click",async()=>{
+  if(!connected){setStatus("editor-status","Connect to GitHub before publishing.",true);return}
+  let article;
+  try{article=collectArticle();validateArticle(article)}catch(error){setStatus("editor-status",error.message,true);return}
+  const previous=articles.find((entry)=>entry.id===article.id)||null;
+  const {next,files,removals}=buildSiteChanges(article,previous);
+  const oldPage=previous&&previous.id!==article.id?"articles/"+previous.id+".html":null;
+  if(oldPage)removals.push(oldPage);
+  setBusy(true);setStatus("editor-status","Publishing one atomic GitHub commit…");
+  try{
+    await commitChanges(next,files,removals,"Publish article: "+article.title);
+    drafts=drafts.filter((draft)=>draft.id!==activeDraftId&&draft.id!==article.id);
+    storeDrafts();resetEditor();
+    setStatus("editor-status","Published. The article page, homepage listing, image (if selected), SEO metadata, and sitemap were committed together. GitHub Pages is deploying from main.","success");
+    setStatus("connection-status","Connected. Published articles: "+articles.length+".","success");
+  }catch(error){setStatus("editor-status","Could not publish: "+error.message,true)}
+  finally{setBusy(false)}
+});
+async function unpublishArticle(article){
+  if(!confirm('Unpublish "'+article.title+'"? It will disappear from the site. A private draft copy will be saved on this device first.'))return;
+  const privateCopy={...article,articleId:article.id,updatedAt:new Date().toISOString()};
+  const previousDraft=drafts.findIndex((draft)=>draft.id===article.id);
+  if(previousDraft>=0)drafts[previousDraft]=privateCopy;else drafts.push(privateCopy);
+  if(!storeDrafts())return;
+  const next=articles.filter((entry)=>entry.id!==article.id);
+  const removals=["articles/"+article.id+".html"];
+  setBusy(true);setStatus("editor-status","Unpublishing article…");
+  try{
+    await commitChanges(next,[{path:"sitemap.xml",content:encodeBase64(core.buildSitemap(next,siteUrl))}],removals,"Unpublish article: "+article.title);
+    setStatus("editor-status","Unpublished. Its page and sitemap entry were removed, and a private draft copy is saved on this device.","success");
+  }catch(error){setStatus("editor-status","Could not unpublish: "+error.message,true)}
+  finally{setBusy(false)}
+}
+$("download").addEventListener("click",()=>{
+  const blob=new Blob([core.serializeArticles(articles)],{type:"text/javascript"});
+  const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="articles.js";link.click();URL.revokeObjectURL(url);
+});
+$("date").value=localToday();
 </script>
-</body></html>
+</body>
+</html>
